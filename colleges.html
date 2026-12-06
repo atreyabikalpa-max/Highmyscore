@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore the Highmyscore sample college directory."
+    />
+    <title>Find colleges | Highmyscore</title>
+    <link rel="stylesheet" href="css/colleges.css" />
+  </head>
+  <body>
+    <header class="portal-header">
+      <a href="index.html" class="brand"
+        ><img src="assets/logo.png" alt="Highmyscore"
+      /></a>
+      <nav aria-label="Portal navigation">
+        <a href="index.html">Home</a
+        ><a href="colleges.html" aria-current="page">Find colleges</a>
+      </nav>
+      <span class="portal-label">College discovery</span>
+    </header>
+    <main>
+      <section class="directory-intro">
+        <p class="eyebrow">YOUR NEXT CHAPTER</p>
+        <h1>Find a college that fits you.</h1>
+        <p>Explore programs, locations and college profiles in one place.</p>
+        <div class="sample-notice">
+          Sample directory · College names, photographs, fees and details are
+          illustrative.
+        </div>
+      </section>
+      <div class="directory-layout">
+        <aside class="filter-panel" aria-labelledby="filter-title">
+          <div class="filter-heading">
+            <h2 id="filter-title">Refine your search</h2>
+            <button id="clearFilters" type="button">Clear all</button>
+          </div>
+          <label
+            >College or keyword<input
+              id="search"
+              type="search"
+              placeholder="Search colleges or courses" /></label
+          ><label
+            >Location<select id="city">
+              <option value="">All locations</option>
+              <option>Kathmandu</option>
+              <option>Lalitpur</option>
+              <option>Bhaktapur</option>
+              <option>Pokhara</option>
+            </select></label
+          ><label
+            >Program<select id="program">
+              <option value="">All programs</option>
+              <option>BSc CSIT</option>
+              <option>BIT</option>
+              <option>BCA</option>
+              <option>BBA</option>
+              <option>BBM</option>
+              <option>BHM</option>
+            </select></label
+          ><label
+            >College type<select id="type">
+              <option value="">All types</option>
+              <option>Private</option>
+              <option>Community</option>
+            </select></label
+          >
+          <p class="filter-note">
+            Explore a profile for course details and a sample admissions
+            checklist.
+          </p>
+        </aside>
+        <section class="results-panel" aria-label="College results">
+          <div class="results-toolbar">
+            <p id="resultCount" role="status" aria-live="polite"></p>
+            <label
+              >Sort by<select id="sort">
+                <option value="name">College name</option>
+                <option value="fee-low">Sample fee, low to high</option>
+                <option value="fee-high">Sample fee, high to low</option>
+              </select></label
+            >
+          </div>
+          <div id="collegeResults"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <h2>No colleges match your search.</h2>
+            <p>Try another location, program or keyword.</p>
+            <button id="resetEmpty" class="primary" type="button">
+              Reset filters
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      Highmyscore · Explore your possibilities.<a href="index.html"
+        >Back to Highmyscore</a
+      >
+    </footer>
+    <script src="js/college-data.js"></script>
+    <script src="js/colleges.js"></script>
+    <script src="js/college-embed.js"></script>
+  </body>
+</html>
