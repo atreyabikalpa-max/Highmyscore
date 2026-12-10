@@ -1,1043 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="Find your next step with Highmyscore: +2 subject tuition, entrance and professional preparation, and career counseling."
-    />
-    <title>Highmyscore — A higher score.</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="#home" aria-label="Highmyscore home"
-        ><img src="assets/logo.png" alt="Highmyscore"
-      /></a>
-      <nav aria-label="Main navigation">
-        <a href="#home" class="active">Home</a><a href="#next-step">Programs</a
-        ><a href="#subjects">Subjects</a
-        ><a href="popular-entrances.html" data-resource-title="Popular Entrances">Popular Entrances</a>
-        <button type="button" id="openTutor">My tutor</button
-        ><a class="find-colleges-nav" href="colleges.html" data-open-colleges
-          >Find colleges</a
-        ><a href="#why-highmyscore">About</a
-        ><button id="contactButton">Contact</button>
-      </nav>
-      <a class="button small" href="#register">Register now</a>
-    </header>
-    <main id="home">
-      <div class="utilities">
-        <div class="location-picker">
-          <button
-            id="locationToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="locationMenu"
-          >
-            <span class="location-symbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span
-            ><span
-              ><small>YOUR LEARNING CENTRE</small
-              ><strong id="locationName">Choose your location</strong></span
-            ><span class="location-count">7</span>
-          </button>
-          <div id="locationMenu" class="location-menu" hidden>
-            <p>Find a centre near you</p>
-            <div role="group" aria-label="Choose a learning centre">
-              <button data-centre="Samakhushi">Samakhushi</button
-              ><button data-centre="Kalanki">Kalanki</button
-              ><button data-centre="Sukedhara">Sukedhara</button
-              ><button data-centre="Gaushala">Gaushala</button
-              ><button data-centre="Tinkune">Tinkune</button
-              ><button data-centre="Gwarko">Gwarko</button
-              ><button data-centre="Kalimati">Kalimati</button>
-            </div>
-          </div>
-          <input id="centre" type="hidden" />
-        </div>
-        <div class="message-marquee" aria-label="Study encouragement">
-          <div class="marquee-window">
-            <div class="marquee-track">
-              <div class="marquee-set">
-                <span><strong>Physics</strong> is now easy for you</span
-                ><span
-                  >Build your skills.
-                  <strong>Achieve higher scores.</strong></span
-                ><span>Math is <strong>Nowhere Difficult</strong> for you</span>
-              </div>
-              <div class="marquee-set" aria-hidden="true">
-                <span><strong>Physics</strong> is now easy for you</span
-                ><span
-                  >Build your skills.
-                  <strong>Achieve higher scores.</strong></span
-                ><span>Math is <strong>Nowhere Difficult</strong> for you</span>
-              </div>
-            </div>
-          </div>
-          <button
-            id="motionToggle"
-            type="button"
-            aria-label="Pause moving messages"
-            aria-pressed="false"
-          >
-            Ⅱ
-          </button>
-        </div>
-        <div class="bachelors">
-          <p>BACHELOR’S PROGRAMS</p>
-          <div class="program-categories" aria-label="Explore programs by category">
-            <button type="button" data-category="Engineering">Engineering</button>
-            <button type="button" data-category="IT">IT</button>
-            <button type="button" data-category="Management">Management</button>
-            <button type="button" data-category="CA">CA</button>
-            <button type="button" data-category="MBBS & Healthcare">MBBS &amp; Healthcare</button>
-          </div>
-        </div>
-      </div>
-      <div class="hero">
-        <svg
-          class="hero-backdrop"
-          viewBox="0 0 1500 700"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern
-              id="hero-grid"
-              width="24"
-              height="24"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M24 0H0V24"
-                fill="none"
-                stroke="#c4acd9"
-                stroke-width=".6"
-              />
-            </pattern>
-          </defs>
-          <path
-            d="M0 700C370 665 720 670 970 329C1170 65 1360 -20 1500 80V700Z"
-            fill="#e7ddf5"
-          />
-          <path
-            d="M0 700C420 671 780 610 1010 312C1220 57 1410 37 1500 99V700Z"
-            fill="#e1d9f3"
-            opacity=".45"
-          />
-          <path
-            d="M790 165C962 -24 1241 -35 1457 76"
-            stroke="#c6a7dd"
-            stroke-width="1.2"
-            fill="none"
-          />
-          <path
-            d="M807 178C983 -9 1254 -17 1462 89"
-            stroke="#dfccec"
-            stroke-width="1"
-            fill="none"
-          />
-          <path
-            d="M868 594C1029 735 1328 742 1500 629"
-            stroke="#c2a1dc"
-            stroke-width="1.2"
-            fill="none"
-          />
-          <rect
-            x="0"
-            y="592"
-            width="175"
-            height="108"
-            fill="url(#hero-grid)"
-            opacity=".36"
-          />
-          <rect
-            x="1300"
-            y="0"
-            width="200"
-            height="105"
-            fill="url(#hero-grid)"
-            opacity=".38"
-          />
-        </svg>
-        <div class="hero-brand-rays" aria-hidden="true">
-          <i></i><i></i><i></i>
-        </div>
-        <section class="form-panel" id="register">
-          <span class="form-tab" aria-hidden="true">LET’S BEGIN</span>
-          <h2>Find your class.</h2>
-          <p class="muted">Start with a few details.</p>
-          <form id="registration">
-            <label
-              >Full name<input
-                name="name"
-                autocomplete="name"
-                required
-                maxlength="100" /></label
-            ><label
-              >Email address<input
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                maxlength="254" /></label
-            ><label
-              >Mobile number<input
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                required
-                pattern="[+0-9 ()\-]{7,20}"
-                title="Enter a valid phone number with 7 to 20 characters." /></label
-            ><label
-              >I’m looking for<select id="intent" name="interest" required>
-                <option value="">Choose your next step</option>
-                <option value="tuition">+2 subject tuition</option>
-                <option value="entrance">
-                  Entrance &amp; professional preparation
-                </option>
-                <option value="career">Career Counseling</option>
-              </select></label
-            >
-            <div id="dependent"></div>
-            <input
-              id="backgroundInput"
-              name="background"
-              type="hidden"
-            /><button class="button submit" type="submit">
-              Review registration
-            </button>
-            <p class="form-note">Review and download your enquiry. Online submission is not connected yet.</p>
-          </form>
-        </section>
-        <section class="hero-copy">
-          <div class="leading-badge">
-            <span aria-hidden="true">✦</span> Learning &amp; guidance in Nepal
-          </div>
-          <p class="eyebrow">
-            <span class="eyebrow-mark" aria-hidden="true">✦</span> +2 &
-            Bachelor’s preparation
-          </p>
-          <h1 class="new-headline"><span>The more you need,</span><span>The better we guide,</span><span>The <em>higher</em> you get.</span></h1>
-          <p class="intro">
-            Focused classes. Expert educators.<br class="mobile-break" />
-            A clearer path forward.
-          </p>
-          <div class="hero-action">
-            <a class="outline" href="#next-step">Explore your options</a
-            ><a
-              class="outline college-hero-link"
-              href="colleges.html"
-              data-open-colleges
-              >Find colleges</a
-            ><span class="hand-note">Your next chapter starts here.</span>
-          </div>
-          <div class="demo-action"><a class="button demo-hero-link" href="demo-videos.html" data-resource-title="Find Demo Videos"><span aria-hidden="true">▶</span> Find Demo Videos</a></div>
-          <div
-            class="academic-art sketch-scene restored-sketch"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 720 300" fill="none">
-              <defs>
-                <pattern
-                  id="sketchGrid"
-                  width="24"
-                  height="24"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M24 0H0V24"
-                    stroke="#bbaacc"
-                    stroke-width=".45"
-                    opacity=".3"
-                  />
-                </pattern>
-              </defs>
-              <ellipse
-                cx="370"
-                cy="180"
-                rx="285"
-                ry="100"
-                fill="url(#sketchGrid)"
-              />
-              <g
-                stroke="#775c95"
-                stroke-width="1.5"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-              >
-                <path d="M112 231L342 264L575 215" stroke="#d7ccdf" />
-                <path d="M205 181L348 153L470 187L324 221Z" fill="#e5d9ee" />
-                <path d="M205 171L348 144L470 178L324 211Z" fill="#faf7ff" />
-                <path d="M211 159L351 134L462 165L324 194Z" fill="#9e84bb" />
-                <path d="M213 151L353 126L460 156L324 185Z" fill="#f9f6ff" />
-                <path
-                  d="M324 185v9M233 153l106-19M246 159l106-20"
-                  stroke="#c3b1d4"
-                />
-                <path
-                  d="M255 115C300 80 332 91 363 118C398 97 431 103 475 134L459 164C417 140 392 138 356 150C326 122 299 118 252 139Z"
-                  fill="#fffdfb"
-                />
-                <path
-                  d="M363 118l-7 32M264 110c37-22 66-15 89 8M378 119c26-9 51-3 79 11M264 121c32-14 57-10 80 8M380 130c20-4 43 0 64 9"
-                  stroke="#bca9cf"
-                />
-                <path d="M252 139c43-18 72-9 104 17c36-13 66-6 102 14" />
-                <g transform="rotate(-9 164 119)">
-                  <rect
-                    x="115"
-                    y="59"
-                    width="98"
-                    height="119"
-                    rx="4"
-                    fill="#fdf9ed"
-                    stroke="#bda76f"
-                  />
-                  <path d="M130 77h63M130 85h45M130 155h61" stroke="#d4c49b" />
-                  <path d="M133 139l17-25 14 9 26-30" stroke="#a99153" />
-                  <circle
-                    cx="150"
-                    cy="114"
-                    r="3"
-                    fill="#fdf9ed"
-                    stroke="#a99153"
-                  />
-                  <path
-                    d="M136 148v-10M150 148v-24M164 148v-17M181 148v-35"
-                    stroke="#d8c487"
-                    stroke-width="5"
-                  />
-                </g>
-                <g transform="rotate(13 523 117)">
-                  <rect
-                    x="481"
-                    y="61"
-                    width="83"
-                    height="115"
-                    rx="5"
-                    fill="#eef3f8"
-                    stroke="#8da1b7"
-                  />
-                  <rect
-                    x="492"
-                    y="74"
-                    width="61"
-                    height="26"
-                    rx="2"
-                    fill="#faffff"
-                    stroke="#a3b7c9"
-                  />
-                  <path
-                    d="M496 117h8M518 117h8M540 117h8M496 135h8M518 135h8M540 135h8M496 153h8M518 153h8M540 153h8"
-                    stroke="#8da1b7"
-                    stroke-width="3"
-                  />
-                </g>
-                <path
-                  d="M385 58l57-26 6 14-58 25-13 1Z"
-                  fill="#e1c888"
-                  stroke="#b49a58"
-                />
-                <path
-                  d="M441 32l7 14M385 58l5 13M377 72l4-8"
-                  stroke="#8b7446"
-                />
-                <ellipse
-                  cx="301"
-                  cy="45"
-                  rx="32"
-                  ry="12"
-                  transform="rotate(28 301 45)"
-                  stroke="#baa6d0"
-                />
-                <ellipse
-                  cx="301"
-                  cy="45"
-                  rx="32"
-                  ry="12"
-                  transform="rotate(-28 301 45)"
-                  stroke="#baa6d0"
-                />
-                <circle cx="301" cy="45" r="3" fill="#b097c7" stroke="none" />
-                <path
-                  d="M603 172l8 18 18 6-18 8-8 18-7-18-18-8 18-6Z"
-                  fill="#ead28f"
-                  stroke="none"
-                />
-                <path
-                  d="M77 178l5 10 11 4-11 5-5 11-4-11-11-5 11-4Z"
-                  fill="#c7b5db"
-                  stroke="none"
-                />
-                <path
-                  d="M215 46c-31-13-65-5-87 5M589 70c31 8 46 29 46 51M106 220c-9 6-21 8-32 7"
-                  stroke="#c9bad6"
-                  stroke-dasharray="3 5"
-                />
-              </g>
-              <g
-                fill="#a38cba"
-                font-family="Georgia,serif"
-                font-style="italic"
-                font-size="14"
-              >
-                <text x="49" y="40" transform="rotate(-7 49 40)">
-                  a little curiosity
-                </text>
-                <text x="525" y="44" transform="rotate(6 525 44)">
-                  a world of possibility
-                </text>
-                <text x="256" y="289">Your next chapter, in the making.</text>
-              </g>
-            </svg>
-          </div>
-        </section>
-        <div class="hero-character hero-studio approved-characters">
-          <img
-            class="studio-scene"
-            src="assets/professional-students.png"
-            alt="Two standing students holding notebooks with study materials behind them"
-          /><span class="studio-caption">Open a world of possibilities.</span>
-        </div>
-      </div>
-      <section class="background-section" id="pathways">
-        <div>
-          <p class="section-kicker">YOUR ACADEMIC BACKGROUND</p>
-          <h2>Where are you starting from?</h2>
-          <p class="muted">
-            Choose what you’re studying, or have completed, at +2 level.
-          </p>
-        </div>
-        <div
-          class="background-options"
-          role="group"
-          aria-label="Your +2 academic background"
-        >
-          <button data-background="NEB +2" aria-pressed="false">
-            <span>NEB +2</span><small>Nepal board</small></button
-          ><button data-background="CBSE +2" aria-pressed="false">
-            <span>CBSE +2</span><small>CBSE curriculum</small></button
-          ><button data-background="A levels" aria-pressed="false">
-            <span>A levels</span><small>Advanced level</small></button
-          ><button data-background="International" aria-pressed="false">
-            <span>International</span><small>Other qualifications</small>
-          </button>
-        </div>
-        <p id="backgroundStatus" class="selection-status" aria-live="polite">
-          Your selection will be included in your registration.
-        </p>
-      </section>
-      <section
-        class="content-section next-step"
-        id="next-step"
-        aria-labelledby="next-title"
-      >
-        <div class="section-heading">
-          <p class="section-kicker">A DIRECTION THAT FITS YOU</p>
-          <h2 id="next-title">
-            Choose your next step<span class="title-star" aria-hidden="true"
-              >✳︎</span
-            >
-          </h2>
-          <p class="muted">
-            A subject to strengthen. An entrance to prepare for. A future to
-            explore.
-          </p>
-        </div>
-        <div class="path-grid">
-          <article>
-            <div class="route-sketch">
-              <svg
-                viewBox="0 0 330 180"
-                fill="none"
-                stroke="#887198"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M33 146l96 14 150-18" stroke="#d2c1db" />
-                <g transform="rotate(-6 150 95)">
-                  <path d="M76 128l94-17 83 21-94 19Z" fill="#d8c7e8" />
-                  <path d="M77 120l94-17 81 21-94 19Z" fill="#fdfaff" />
-                  <path
-                    d="M95 99c27-16 46-10 65 5 26-13 49-10 75 6l-7 22c-26-14-46-15-70-4-20-17-43-19-67-9Z"
-                    fill="#fffdf6"
-                  />
-                  <path
-                    d="M160 104l-2 24M108 102q22-7 40 4M174 108q21-5 44 5M108 111q19-4 33 2"
-                    stroke="#b8a1c8"
-                  />
-                </g>
-                <path d="M45 54l35 12-22 61-35-12Z" fill="#ece4f5" />
-                <path
-                  d="M42 63l21 8M38 73l21 8M35 83l21 8M31 93l21 8"
-                  stroke="#baa4c9"
-                />
-                <ellipse
-                  cx="264"
-                  cy="52"
-                  rx="26"
-                  ry="10"
-                  transform="rotate(35 264 52)"
-                />
-                <ellipse
-                  cx="264"
-                  cy="52"
-                  rx="26"
-                  ry="10"
-                  transform="rotate(-35 264 52)"
-                />
-                <circle cx="264" cy="52" r="2" fill="#9573af" />
-                <path
-                  d="M133 39l66-15 3 10-67 15-10-3Z"
-                  fill="#e6d19b"
-                  stroke="#b79c62"
-                />
-                <path
-                  d="M31 37q-9 6-13 18M284 106q13 9 18 24"
-                  stroke="#c5b1d3"
-                  stroke-dasharray="3 5"
-                />
-              </svg>
-            </div>
-            <span class="path-tag">BUILD YOUR FOUNDATION</span>
-            <h3>+2 subject tuition</h3>
-            <p>
-              Find support in the subjects you want to understand better, with
-              your academic background in mind.
-            </p>
-            <button class="outline" data-route="tuition">
-              Find my subject
-            </button>
-          </article>
-          <article>
-            <div class="route-sketch">
-              <svg
-                viewBox="0 0 330 180"
-                fill="none"
-                stroke="#887198"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <g transform="rotate(8 170 94)">
-                  <rect
-                    x="98"
-                    y="22"
-                    width="130"
-                    height="139"
-                    rx="5"
-                    fill="#f9fcff"
-                    stroke="#8ba2b6"
-                  />
-                  <path d="M135 22v-7h55v7" />
-                  <rect
-                    x="135"
-                    y="15"
-                    width="55"
-                    height="15"
-                    rx="3"
-                    fill="#d6e3ec"
-                    stroke="#8ba2b6"
-                  />
-                  <path
-                    d="M117 54l5 5 10-13M117 83l5 5 10-13M117 112l5 5 10-13"
-                    stroke="#8b78ab"
-                  />
-                  <path
-                    d="M145 53h63M145 61h42M145 82h63M145 90h48M145 111h54M145 119h30"
-                    stroke="#b2becb"
-                  />
-                </g>
-                <path d="M61 139l23-75 10 3-24 76-8 10Z" fill="#d6c6e8" />
-                <path d="M61 139l9 4M84 64l10 3" />
-                <circle
-                  cx="267"
-                  cy="57"
-                  r="24"
-                  fill="#f6edcf"
-                  stroke="#bda567"
-                />
-                <path d="M255 57l9 8 15-18" stroke="#b19a59" stroke-width="2" />
-                <path
-                  d="M40 46q15-10 34-5M252 134q20 4 35-8"
-                  stroke="#c5b1d3"
-                  stroke-dasharray="3 5"
-                />
-              </svg>
-            </div>
-            <span class="path-tag">PREPARE FOR WHAT’S NEXT</span>
-            <h3>Entrance &amp; professional preparation</h3>
-            <p>
-              Explore engineering, IT, management, accountancy and healthcare
-              preparation options.
-            </p>
-            <button class="outline" data-route="entrance">
-              Choose my entrance
-            </button>
-          </article>
-          <article>
-            <div class="route-sketch">
-              <svg viewBox="0 0 330 180" fill="none" stroke="#887198" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M46 151h238" stroke="#d2c1db" />
-                <!-- A student and an educator sharing a conversation. -->
-                <circle cx="105" cy="80" r="17" fill="#f9e5d4" />
-                <path d="M88 76c2-16 31-22 34 3-5-2-10-6-12-10-4 6-12 8-22 7Z" fill="#a994bc" />
-                <path d="M68 143c4-27 18-40 37-40s33 13 37 40" fill="#e7dcf1" />
-                <circle cx="220" cy="80" r="17" fill="#f9e5d4" />
-                <path d="M203 78c0-19 32-23 34 0-7 0-13-3-17-8-4 5-10 8-17 8Z" fill="#9381a7" />
-                <path d="M184 143c4-27 18-40 36-40s32 13 36 40" fill="#e2edf5" stroke="#8ba3b9" />
-                <path d="M125 147l22-19h32l22 19" fill="#fffaf0" stroke="#bba369" />
-                <path d="M145 139h36M163 130v9" stroke="#c4a96b" />
-                <path d="M130 24h72a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-21l-12 10v-10h-39a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12Z" fill="#f8f3fc" />
-                <path d="M136 39h59M136 48h44M136 56h31" stroke="#b5a0ca" />
-                <path d="M51 53l3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM273 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#e6d5f1" stroke="#b9a3cf" />
-              </svg>
-            </div>
-            <span class="path-tag">FIND YOUR DIRECTION</span>
-            <h3>Career Counseling</h3>
-            <p>
-              Explore your interests, study options, and career goals with guidance tailored to your next step.
-            </p>
-            <button class="outline" data-route="career">
-              Explore career counseling
-            </button>
-          </article>
-        </div>
-      </section>
-      <section
-        class="content-section career-section"
-        id="featured-careers"
-        aria-labelledby="careers-title"
-      >
-        <div class="section-heading career-heading">
-          <a class="button career-register" href="#register">Register now</a>
-          <p class="section-kicker">EXPLORE YOUR POSSIBILITIES</p>
-          <h2 id="careers-title">Featured career options</h2>
-          <p class="muted">Discover a direction that matches your interests.</p>
-        </div>
-        <div class="career-grid">
-          <article class="career-card career-0">
-            <svg
-              viewBox="0 0 130 115"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="20" y="24" width="90" height="60" rx="7" />
-              <path
-                d="M12 94h106M52 47l-12 10 12 10m26-20 12 10-12 10M69 43l-8 29"
-              />
-            </svg>
-            <h3>Computing & technology</h3>
-            <p>Build software, work with data and solve real problems.</p>
-            <span class="career-programs">BSc CSIT · BIT · BCA</span
-            ><button class="career-explore" data-career="0" type="button">
-              Explore career
-            </button>
-          </article>
-          <article class="career-card career-1">
-            <svg
-              viewBox="0 0 130 115"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21 91V64h18v27m18 0V47h18v44m18 0V26h18v65M16 99h105M25 43l27-18 22 9 29-20"
-              />
-              <circle cx="27" cy="24" r="9" />
-            </svg>
-            <h3>Finance & accounting</h3>
-            <p>Explore financial analysis, accounting and investment.</p>
-            <span class="career-programs">BBA · Finance · Accounting</span
-            ><button class="career-explore" data-career="1" type="button">
-              Explore career
-            </button>
-          </article>
-          <article class="career-card career-2">
-            <svg
-              viewBox="0 0 130 115"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="19" y="36" width="92" height="59" rx="8" />
-              <path d="M48 36V24h34v12M20 57q44 25 90 0M59 66h12v10H59z" />
-            </svg>
-            <h3>Business & management</h3>
-            <p>Turn ideas into businesses and learn to lead teams.</p>
-            <span class="career-programs">BBA · BBM</span
-            ><button class="career-explore" data-career="2" type="button">
-              Explore career
-            </button>
-          </article>
-          <article class="career-card career-3">
-            <svg
-              viewBox="0 0 130 115"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M17 87h96M28 78a37 37 0 0 1 74 0ZM65 33v8M58 30h14M36 99h58"
-              />
-              <path d="M95 26l9-9 9 9M104 17v28" />
-            </svg>
-            <h3>Hospitality & tourism</h3>
-            <p>Create memorable experiences in hotels and travel.</p>
-            <span class="career-programs">BHM · Hospitality</span
-            ><button class="career-explore" data-career="3" type="button">
-              Explore career
-            </button>
-          </article>
-        </div>
-      </section>
-      <section
-        class="content-section why-section"
-        id="why-highmyscore"
-        aria-labelledby="why-title"
-      >
-        <div class="why-intro">
-          <img class="why-logo" src="assets/logo.png" alt="Highmyscore" />
-          <p class="section-kicker">MORE CLARITY. MORE POSSIBILITY.</p>
-          <h2 id="why-title">Why Highmyscore?</h2>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Highmyscore: +2 tuition, entrance preparation and career counseling in Kathmandu.">
+  <title>Highmyscore | A higher score</title>
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html"><img class="logo" src="images/logo.webp" alt="Highmyscore home" width="70" height="60"></a>
+    <a class="whatsapp" href="https://wa.me/9779762860376" target="_blank" rel="noopener">WhatsApp 9762860376</a>
+    <nav>
+      <a class="active" href="index.html">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#subjects">Subjects</a>
+      <a href="entrances.html">Popular Entrances</a>
+      <a href="practice.html">Practice Questions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="#register">Register now</a>
+  </header>
+
+  <main>
+
+    <!-- Top bar: location, moving text and programs -->
+    <section class="top-bar">
+      <label class="location">
+        Your learning centre
+        <select name="Centre" form="register-form">
+          <option value="">Choose your location</option>
+          <option>Samakhushi</option>
+          <option>Kalanki</option>
+          <option>Sukedhara</option>
+          <option>Gaushala</option>
+          <option>Tinkune</option>
+          <option>Gwarko</option>
+          <option>Kalimati</option>
+        </select>
+      </label>
+
+      <!-- The text is written twice so that it loops smoothly -->
+      <div class="moving-text">
+        <div class="moving-track">
           <p>
-            Every student’s next step looks different. Highmyscore brings +2
-            subject tuition, entrance and professional preparation, and career
-            counseling together, helping you find a direction that fits your
-            goals.
+            <span><b>Physics</b> is now easy for you</span>
+            <span>Build your skills. <b class="blue">Achieve higher scores.</b></span>
+            <span>Math is <b class="gold">Nowhere Difficult</b> for you</span>
           </p>
-          <a class="outline" href="#subjects">Find your focus</a>
-        </div>
-        <div class="why-points">
-          <div class="centre-sketch">
-            <svg
-              viewBox="0 0 330 180"
-              fill="none"
-              stroke="#887198"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M42 151h242" stroke="#cabbda" />
-              <path d="M75 137V92h67v45M88 137v-26h40v26" fill="#e7ddee" />
-              <path d="M68 92l40-28 41 28Z" fill="#c6afd9" />
-              <path
-                d="M168 137V64h85v73M180 79h14v13h-14ZM224 79h14v13h-14ZM180 107h14v13h-14ZM224 107h14v13h-14Z"
-                fill="#f7f0da"
-                stroke="#b69b64"
-              />
-              <path d="M197 137v-22h18v22" />
-              <path
-                d="M148 38c0-13 11-23 24-23s24 10 24 23c0 18-24 36-24 36s-24-18-24-36Z"
-                fill="#e4d4ef"
-              />
-              <circle cx="172" cy="38" r="8" fill="#fcf9ff" />
-              <path
-                d="M41 47q32-25 67-10M266 45q14 8 20 29"
-                stroke="#bea9ce"
-                stroke-dasharray="3 5"
-              />
-            </svg>
-          </div>
-          <article>
-            <span class="why-mark" aria-hidden="true">✳︎</span>
-            <div>
-              <h3>Your starting point matters.</h3>
-              <p>
-                Begin with your curriculum and the subjects you want to
-                strengthen.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span class="why-mark" aria-hidden="true">◎</span>
-            <div>
-              <h3>A clearer view of what’s next.</h3>
-              <p>
-                Explore bachelor’s programs before choosing your entrance
-                preparation path.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span class="why-mark" aria-hidden="true">⌖</span>
-            <div>
-              <h3>Learning, closer to you.</h3>
-              <p>
-                Choose from seven listed centres across Kathmandu and share your
-                preferred location.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="benefits-strip" aria-label="Our approach">
-        <div class="benefits-window">
-          <div class="benefits-track">
-            <div class="benefits-group">
-              <span>Expert educators <strong>by your side</strong></span
-              ><i aria-hidden="true">·</i
-              ><span>Proper <strong>career guidance</strong></span
-              ><i aria-hidden="true">·</i
-              ><span><strong>Personal care</strong></span
-              ><i aria-hidden="true">·</i
-              ><span>Easy and <strong>simplified</strong> teaching methods</span
-              ><i aria-hidden="true">·</i>
-            </div>
-            <div class="benefits-group" aria-hidden="true">
-              <span>Expert educators <strong>by your side</strong></span
-              ><i aria-hidden="true">·</i
-              ><span>Proper <strong>career guidance</strong></span
-              ><i aria-hidden="true">·</i
-              ><span><strong>Personal care</strong></span
-              ><i aria-hidden="true">·</i
-              ><span>Easy and <strong>simplified</strong> teaching methods</span
-              ><i aria-hidden="true">·</i>
-            </div>
-          </div>
-        </div>
-        <button id="benefitsMotion" type="button" aria-pressed="false">
-          Pause
-        </button>
-      </section>
-      <section
-        class="content-section subject-section"
-        id="subjects"
-        aria-labelledby="subjects-title"
-      >
-        <div class="section-heading">
-          <p class="section-kicker">MAKE IT YOURS</p>
-          <h2 id="subjects-title">Subjects by curriculum.</h2>
-          <span class="section-sticker" aria-hidden="true"
-            >Find your focus</span
-          >
-          <p class="muted">
-            Choose your +2 background, then the subject you want help with.
+          <p aria-hidden="true">
+            <span><b>Physics</b> is now easy for you</span>
+            <span>Build your skills. <b class="blue">Achieve higher scores.</b></span>
+            <span>Math is <b class="gold">Nowhere Difficult</b> for you</span>
           </p>
         </div>
-        <div
-          class="curriculum-tabs"
-          role="group"
-          aria-label="Choose curriculum for subjects"
-        >
-          <button data-curriculum="NEB +2" aria-pressed="true">NEB +2</button
-          ><button data-curriculum="CBSE +2" aria-pressed="false">
-            CBSE +2</button
-          ><button data-curriculum="A levels" aria-pressed="false">
-            A levels</button
-          ><button data-curriculum="International" aria-pressed="false">
-            International
-          </button>
-        </div>
-        <div class="subject-context">
-          <h3 id="curriculum-title">Explore subjects for NEB +2</h3>
-          <p>
-            Choose an enquiry subject. The exact course and syllabus match will
-            need confirmation for your curriculum.
-          </p>
-        </div>
-        <div class="subject-grid">
-          <button data-subject="Physics">Physics</button
-          ><button data-subject="Chemistry">Chemistry</button
-          ><button data-subject="Maths">Maths</button
-          ><button data-subject="Biology">Biology</button
-          ><button data-subject="Accounting">Accounting</button
-          ><button data-subject="MAT">MAT</button
-          ><button data-subject="Finance">Finance</button
-          ><button data-subject="Economics">Economics</button>
-        </div>
-        <p class="selection-status" id="subjectStatus" aria-live="polite">
-          Select a subject to personalise your registration.
+      </div>
+
+      <div class="bachelors">
+        <h2>Bachelor’s programs</h2>
+        <a href="entrances.html#engineering">Engineering</a>
+        <a href="entrances.html#it">IT</a>
+        <a href="entrances.html#management">Management</a>
+        <a href="entrances.html#ca">CA</a>
+        <a href="entrances.html#healthcare">MBBS &amp; Healthcare</a>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero">
+      <form class="register-box" id="register-form">
+        <h2 id="register">Find your class.</h2>
+        <p>Start with a few details.</p>
+
+        <label>Full name
+          <input type="text" name="Name" autocomplete="name" required>
+        </label>
+        <label>Email address
+          <input type="email" name="Email" autocomplete="email" required>
+        </label>
+        <label>Mobile number
+          <input type="tel" name="Mobile" autocomplete="tel" pattern="[0-9+ \-]{7,20}" title="Enter 7 to 20 digits" required>
+        </label>
+        <label>I’m looking for
+          <select name="Looking for" id="looking-for" required>
+            <option value="">Choose your next step</option>
+            <option>+2 subject tuition</option>
+            <option>Entrance preparation</option>
+            <option>Career counseling</option>
+          </select>
+        </label>
+        <!-- JavaScript shows this box and fills in its options -->
+        <label id="choice-box" hidden>Choose one
+          <select name="Choice" id="choice"></select>
+        </label>
+
+        <button class="button" type="submit">Review registration</button>
+      </form>
+
+      <div class="hero-text">
+        <p class="badge">Learning &amp; guidance in Nepal</p>
+        <p class="small-text">+2 &amp; Bachelor’s preparation</p>
+        <h1>The more you need,<br>The better we guide,<br>The <em>higher</em> you get.</h1>
+        <p>Focused classes. Expert educators.<br>A clearer path forward.</p>
+        <a class="button outline" href="#programs">Explore your options</a>
+        <a class="button" href="videos.html">▶ Find Demo Videos</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="images/students.webp" alt="Two students holding books" width="880" height="1100" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- Academic background: the chosen answer is sent with the form -->
+    <section class="background">
+      <p class="label">Your academic background</p>
+      <h2>Where are you starting from?</h2>
+      <p>Choose what you’re studying, or have completed, at +2 level.</p>
+      <div class="background-options">
+        <label><input type="radio" name="Background" value="NEB +2" form="register-form" checked> NEB +2 <small>Nepal board</small></label>
+        <label><input type="radio" name="Background" value="CBSE +2" form="register-form"> CBSE +2 <small>CBSE curriculum</small></label>
+        <label><input type="radio" name="Background" value="A levels" form="register-form"> A levels <small>Advanced level</small></label>
+        <label><input type="radio" name="Background" value="International" form="register-form"> International <small>Other qualifications</small></label>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="programs" id="programs">
+      <p class="label">A direction that fits you</p>
+      <h2>Choose your next step</h2>
+      <p>A subject to strengthen. An entrance to prepare for. A future to explore.</p>
+      <div class="three-columns">
+        <article class="purple-card">
+          <img src="images/tuition.svg" alt="" width="330" height="180" loading="lazy">
+          <h3>+2 subject tuition</h3>
+          <p>Find support in the subjects you want to understand better, with your academic background in mind.</p>
+          <a class="button outline" href="#subjects">Find my subject</a>
+        </article>
+        <article class="blue-card">
+          <img src="images/entrances.svg" alt="" width="330" height="180" loading="lazy">
+          <h3>Entrance preparation</h3>
+          <p>Explore engineering, IT, management, accountancy and healthcare preparation options.</p>
+          <a class="button outline" href="entrances.html">Choose my entrance</a>
+        </article>
+        <article class="gold-card">
+          <img src="images/career.svg" alt="" width="330" height="180" loading="lazy">
+          <h3>Career counseling</h3>
+          <p>Explore your interests, study options, and career goals with guidance tailored to your next step.</p>
+          <a class="button outline" href="#careers">Explore careers</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Careers -->
+    <section id="careers">
+      <p class="label">Explore your possibilities</p>
+      <h2>Featured career options</h2>
+      <p>Discover a direction that matches your interests.</p>
+      <div class="four-columns">
+        <article class="career-card">
+          <img src="images/technology.svg" alt="" width="108" height="96" loading="lazy">
+          <h3>Computing &amp; technology</h3>
+          <p>Build software, work with data and solve real problems.</p>
+          <details>
+            <summary>Explore career</summary>
+            <p>Become a software developer, IT support specialist or data analyst. Look at BSc CSIT, BIT and BCA.</p>
+          </details>
+        </article>
+        <article class="career-card">
+          <img src="images/finance-career.svg" alt="" width="108" height="96" loading="lazy">
+          <h3>Finance &amp; accounting</h3>
+          <p>Explore financial analysis, accounting and investment.</p>
+          <details>
+            <summary>Explore career</summary>
+            <p>Work in accounting, banking or investment. Start with Accounting, Finance, Economics and Maths.</p>
+          </details>
+        </article>
+        <article class="career-card">
+          <img src="images/business.svg" alt="" width="108" height="96" loading="lazy">
+          <h3>Business &amp; management</h3>
+          <p>Turn ideas into businesses and learn to lead teams.</p>
+          <details>
+            <summary>Explore career</summary>
+            <p>Explore marketing, operations and running your own business. Look at BBA and BBM.</p>
+          </details>
+        </article>
+        <article class="career-card">
+          <img src="images/hospitality.svg" alt="" width="108" height="96" loading="lazy">
+          <h3>Hospitality &amp; tourism</h3>
+          <p>Create memorable experiences in hotels and travel.</p>
+          <details>
+            <summary>Explore career</summary>
+            <p>Work in hotels, food service or tourism. Look at BHM.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div>
+        <img src="images/logo.webp" alt="" width="140" height="120" loading="lazy">
+        <p class="label">More clarity. More possibility.</p>
+        <h2>Why Highmyscore?</h2>
+        <p>Every student’s next step looks different. Highmyscore brings +2 subject tuition, entrance preparation, and career counseling together, helping you find a direction that fits your goals.</p>
+        <a class="button outline" href="#subjects">Find your focus</a>
+      </div>
+      <div>
+        <img class="about-drawing" src="images/centres.svg" alt="" width="220" height="120" loading="lazy">
+        <h3>Your starting point matters.</h3>
+        <p>Begin with your curriculum and the subjects you want to strengthen.</p>
+        <h3>A clearer view of what’s next.</h3>
+        <p>Explore bachelor’s programs before choosing your entrance preparation path.</p>
+        <h3>Learning, closer to you.</h3>
+        <p>Choose from seven centres across Kathmandu and share your preferred location.</p>
+      </div>
+    </section>
+
+    <!-- Moving benefits -->
+    <section class="moving-text benefits">
+      <div class="moving-track">
+        <p>
+          <span>Expert educators <b>by your side</b></span>
+          <span>Proper <b>career guidance</b></span>
+          <span><b>Personal care</b></span>
+          <span>Easy and <b>simplified</b> teaching methods</span>
         </p>
-      </section>
-      <section
-        class="content-section faq-section"
-        id="faq"
-        aria-labelledby="faq-title"
-      >
-        <div class="section-heading">
-          <p class="section-kicker">A LITTLE MORE CLARITY</p>
-          <h2 id="faq-title">Frequently asked questions.</h2>
-          <p class="muted">A few things to know before your next step.</p>
-          <a href="#register" class="text-link">Prepare your enquiry</a>
-          <div class="faq-sketch">
-            <svg
-              viewBox="0 0 330 180"
-              fill="none"
-              stroke="#887198"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M87 133l87-12 78 17-86 14Z" fill="#dcc9e9" />
-              <path d="M87 125l87-12 78 17-86 14Z" fill="#fffafd" />
-              <path d="M101 112l83-13 68 18-83 13Z" fill="#e9dfef" />
-              <path
-                d="M114 42q-9 41 24 60l35 4 10-26q-26-17-33-42Z"
-                fill="#f8efd4"
-                stroke="#b8a269"
-              />
-              <path
-                d="M115 48l-17 2q-8 31 30 38M152 43l17 2q12 17 1 26M147 101l-7 13M130 115l35 5"
-                stroke="#b8a269"
-              />
-              <path
-                d="M213 38l-8 14 6 15 16-6 10 6 7-14-7-15Z"
-                fill="#e8eff7"
-                stroke="#91a5ba"
-              />
-              <path d="M223 39l-4 17M211 52l23 0" stroke="#91a5ba" />
-              <path
-                d="M68 63l7 15 16 6-16 6-7 15-5-15-16-6 16-6Z"
-                fill="#d6c2e5"
-                stroke="none"
-              />
-            </svg>
-          </div>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>What can I enquire about at Highmyscore?</summary>
-            <p>
-              You can choose +2 subject tuition, entrance and professional preparation,
-              or career counseling. Select “I’m looking for” in the
-              registration form to see the relevant options.
-            </p>
-          </details>
-          <details>
-            <summary>Which +2 subjects can I select?</summary>
-            <p>
-              Physics, Chemistry, Maths, Biology, Accounting, MAT, Finance and
-              Economics. Select your curriculum and subject so your enquiry
-              includes both. Confirm the exact syllabus and class availability
-              before joining.
-            </p>
-          </details>
-          <details>
-            <summary>Which preparation programs are listed?</summary>
-            <p>
-              Explore Engineering, IT, Management, CA, and MBBS &amp; Healthcare in
-              the top panel. Select a category to see its programs and enquire
-              about preparation. CA and ACCA are professional qualifications.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Can I enquire while studying +2 or after completing it?
-            </summary>
-            <p>
-              Yes. Choose the NEB +2, CBSE +2, A levels or International
-              background that you are studying or have completed, then select
-              the support you are looking for.
-            </p>
-          </details>
-          <details>
-            <summary>How do I choose a centre?</summary>
-            <p>
-              Use “Choose your location” at the top of the page. The listed
-              centres are Samakhushi, Kalanki, Sukedhara, Gaushala, Tinkune,
-              Gwarko and Kalimati. Confirm your chosen course’s availability at
-              that centre before enrolling.
-            </p>
-          </details>
-          <details>
-            <summary>Where can I find fees, schedules and batch dates?</summary>
-            <p>
-              These details are not published yet. Confirm the fee, timetable,
-              start date and available places for your selected subject or
-              program with Highmyscore before making an enrolment decision.
-            </p>
-          </details>
-          <details>
-            <summary>Does completing this form enrol me in a class?</summary>
-            <p>
-              No. This version lets you review and download your enquiry. It
-              does not send your details or reserve a place. Online submission
-              delivery is not connected yet.
-            </p>
-          </details>
-        </div>
-      </section>
-      <footer>
-        <span>Learning, closer to you.</span
-        ><button id="centresButton">7 centres across Kathmandu</button
-        ><span>Highmyscore</span>
-      </footer>
-    </main>
-    <dialog id="info">
-      <button class="close" aria-label="Close dialog">×</button>
-      <div id="dialogContent"></div>
-    </dialog>
-    <dialog id="tutorDialog" aria-labelledby="tutorTitle">
-      <button type="button" class="tutor-close" id="closeTutor" aria-label="Close tutor enquiry">×</button>
-      <div id="tutorFormView">
-        <p class="program-tag">LEARN YOUR WAY</p>
-        <h2 id="tutorTitle">Find your tutor.</h2>
-        <p>Tell us what you need, and prepare an enquiry for the right learning support.</p>
-        <form id="tutorForm">
-          <label>Student name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name" /></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 ()\-]{7,20}" title="Enter a valid phone number with 7 to 20 characters." placeholder="Your phone number" /></label>
-          <label>Preferred location<select name="location" id="tutorLocation" required>
-            <option value="">Choose a location</option>
-            <option>Samakhushi</option><option>Kalanki</option><option>Sukedhara</option><option>Gaushala</option><option>Tinkune</option><option>Gwarko</option><option>Kalimati</option><option>Other</option>
-          </select></label>
-          <label>Preferred mode<select name="mode" required><option value="">Choose online or physical</option><option>Online class</option><option>Physical class</option></select></label>
-          <label>Subject or course<select name="subject" id="tutorSubject" required><option value="">Choose a subject or course</option></select></label>
-          <button class="button submit" type="submit">Review tutor enquiry</button>
-          <p class="form-note">Your details are not sent online. You can review and download your enquiry.</p>
-        </form>
+        <p aria-hidden="true">
+          <span>Expert educators <b>by your side</b></span>
+          <span>Proper <b>career guidance</b></span>
+          <span><b>Personal care</b></span>
+          <span>Easy and <b>simplified</b> teaching methods</span>
+        </p>
       </div>
-      <div id="tutorReview" hidden></div>
-    </dialog>
-    <dialog id="collegePortal" aria-labelledby="collegePortalTitle">
-      <div class="college-portal-bar">
-        <h2 id="collegePortalTitle">Find colleges</h2>
-        <div class="college-portal-actions">
-          <button type="button" id="collegePortalBack" hidden>
-            Back to colleges</button
-          ><button
-            type="button"
-            id="closeCollegePortal"
-            aria-label="Close college discovery"
-          >
-            Close
-          </button>
-        </div>
+    </section>
+
+    <!-- Subjects: clicking one fills in the form -->
+    <section class="subjects" id="subjects">
+      <p class="label">Make it yours</p>
+      <h2>Choose your subject.</h2>
+      <p>Click a subject to add it to your registration form.</p>
+      <div class="subject-grid">
+        <a href="#register"><img src="images/physics.svg" alt="" width="25" height="25" loading="lazy">Physics</a>
+        <a href="#register"><img src="images/chemistry.svg" alt="" width="25" height="25" loading="lazy">Chemistry</a>
+        <a href="#register"><img src="images/maths.svg" alt="" width="25" height="25" loading="lazy">Maths</a>
+        <a href="#register"><img src="images/biology.svg" alt="" width="25" height="25" loading="lazy">Biology</a>
+        <a href="#register"><img src="images/accounting.svg" alt="" width="25" height="25" loading="lazy">Accounting</a>
+        <a href="#register"><img src="images/mat.svg" alt="" width="25" height="25" loading="lazy">MAT</a>
+        <a href="#register"><img src="images/finance.svg" alt="" width="25" height="25" loading="lazy">Finance</a>
+        <a href="#register"><img src="images/economics.svg" alt="" width="25" height="25" loading="lazy">Economics</a>
       </div>
-      <iframe
-        title="College discovery and profiles"
-        data-src="colleges.html"
-      ></iframe>
-    </dialog>
-    <dialog id="resourcePortal" aria-labelledby="resourcePortalTitle">
-      <div class="college-portal-bar">
-        <h2 id="resourcePortalTitle">Explore</h2>
-        <div class="college-portal-actions"><button type="button" id="closeResourcePortal">Close</button></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div>
+        <p class="label">A little more clarity</p>
+        <h2>Frequently asked questions.</h2>
+        <p>A few things to know before your next step.</p>
+        <img src="images/books.svg" alt="" width="300" height="164" loading="lazy">
       </div>
-      <iframe id="resourceFrame" title="Explore"></iframe>
-    </dialog>
-    <script src="js/program-data.js"></script>
-    <script src="js/college-data.js"></script>
-    <script src="js/app.js"></script>
-  </body>
+      <div>
+        <details>
+          <summary>What can I enquire about at Highmyscore?</summary>
+          <p>+2 subject tuition, entrance preparation and career counseling.</p>
+        </details>
+        <details>
+          <summary>Which +2 subjects can I select?</summary>
+          <p>Physics, Chemistry, Maths, Biology, Accounting, MAT, Finance and Economics.</p>
+        </details>
+        <details>
+          <summary>Can I enquire while studying +2 or after completing it?</summary>
+          <p>Yes. Choose the background you are studying or have completed.</p>
+        </details>
+        <details>
+          <summary>Where can I find fees, schedules and batch dates?</summary>
+          <p>Message us on WhatsApp to confirm the fee, timetable and start date.</p>
+        </details>
+        <details>
+          <summary>Does completing this form enrol me in a class?</summary>
+          <p>No. It lets you review and download your details. Nothing is sent online.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <span>Learning, closer to you.</span>
+    <a href="https://wa.me/9779762860376" target="_blank" rel="noopener">WhatsApp: 9762860376</a>
+    <span>Highmyscore</span>
+  </footer>
+
+  <!-- Pop-up that shows the registration details -->
+  <dialog id="review">
+    <h2>Review your details</h2>
+    <pre id="review-text"></pre>
+    <p>Nothing has been sent. Download a copy to keep or share.</p>
+    <a class="button" id="download" download="highmyscore-registration.txt">Download</a>
+    <button class="button outline" id="close-review">Edit details</button>
+  </dialog>
+
+</body>
 </html>

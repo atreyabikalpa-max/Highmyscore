@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free practice questions in eight subjects.">
+  <title>Practice Questions | Highmyscore</title>
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/questions.js" defer></script>
+  <script src="js/practice.js" defer></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html"><img class="logo" src="images/logo.webp" alt="Highmyscore home" width="70" height="60"></a>
+    <a class="whatsapp" href="https://wa.me/9779762860376" target="_blank" rel="noopener">WhatsApp 9762860376</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#programs">Programs</a>
+      <a href="index.html#subjects">Subjects</a>
+      <a href="entrances.html">Popular Entrances</a>
+      <a class="active" href="practice.html">Practice Questions</a>
+      <a href="index.html#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="index.html#register">Register now</a>
+  </header>
+
+  <main>
+    <section>
+      <p class="label">Test what you know</p>
+      <h1>Practice Questions</h1>
+      <p>Choose a subject and answer five questions.</p>
+
+      <div id="subject-list"></div>
+
+      <div id="quiz" hidden>
+        <p id="progress"></p>
+        <h2 id="question" aria-live="polite"></h2>
+        <div id="options"></div>
+        <p id="message" aria-live="polite"></p>
+        <button class="button" id="next" hidden>Next question</button>
+        <button class="button outline" id="back">All subjects</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <span>Learning, closer to you.</span>
+    <a href="https://wa.me/9779762860376" target="_blank" rel="noopener">WhatsApp: 9762860376</a>
+    <span>Highmyscore</span>
+  </footer>
+
+</body>
+</html>
